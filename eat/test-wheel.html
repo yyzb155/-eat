@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>转盘测试</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        canvas { border: 2px solid #000; display: block; margin: 20px auto; }
+        .info { text-align: center; font-size: 18px; margin: 10px; }
+        button { padding: 10px 20px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="info">测试转盘 - 验证箭头指向</div>
+    <canvas id="canvas" width="400" height="400"></canvas>
+    <div class="info">
+        <div>目标Index: <span id="targetIdx">-</span></div>
+        <div>箭头指向Index: <span id="pointerIdx">-</span></div>
+        <div>结果: <span id="result" style="font-weight:bold;color:red;">-</span></div>
+    </div>
+    <div style="text-align:center;">
+        <button onclick="testSpin()">测试旋转</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const foods = ['A', 'B', 'C', 'D', 'E'];
+        let currentRotation = 0;
+
+        function drawWheel(rotation) {
+            const centerX = 200, centerY = 200, radius = 180;
+            const colors = ['#ff9a56', '#ffd26f', '#ff6a88', '#ffb347', '#ffa07a'];
+            const anglePerSlice = (2 * Math.PI) / foods.length;
+            const offset = -Math.PI / 2 - anglePerSlice / 2;
+            
+            ctx.clearRect(0, 0, 400, 400);
+            ctx.save();
+            ctx.translate(centerX, centerY);
+            ctx.rotate(rotation);
+            
+            foods.forEach((food, i) => {
+                const startAngle = offset + i * anglePerSlice;
+                const endAngle = startAngle + anglePerSlice;
+                
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.arc(0, 0, radius, startAngle, endAngle);
+                ctx.fillStyle = colors[i % colors.length];
+                ctx.fill();
+                ctx.strokeStyle = 'white';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                
+                ctx.save();
+                ctx.rotate(startAngle + anglePerSlice / 2);
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 24px Arial';
+                ctx.fillText(food, radius * 0.6, 10);
+                ctx.restore();
+            });
+            
+            ctx.restore();
+            
+            // 画箭头
+            ctx.fillStyle = 'red';
+            ctx.font = 'bold 40px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('▼', centerX, 30);
+        }
+
+        function getPointerIndex(rotation) {
+            const anglePerSlice = (2 * Math.PI) / foods.length;
+            const normalizedRotation = ((rotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+            const pointerAngle = (Math.PI / 2 + anglePerSlice / 2 - normalizedRotation + 2 * Math.PI) % (2 * Math.PI);
+            return Math.floor(pointerAngle / anglePerSlice) % foods.length;
+        }
+
+        function testSpin() {
+            const targetIndex = Math.floor(Math.random() * foods.length);
+            const anglePerSlice = (2 * Math.PI) / foods.length;
+            const targetRotation = 3 * 2 * Math.PI - targetIndex * anglePerSlice;
+            
+            currentRotation = targetRotation;
+            drawWheel(currentRotation);
+            
+            const pointerIndex = getPointerIndex(currentRotation);
+            
+            document.getElementById('targetIdx').textContent = targetIndex + ' (' + foods[targetIndex] + ')';
+            document.getElementById('pointerIdx').textContent = pointerIndex + ' (' + foods[pointerIndex] + ')';
+            document.getElementById('result').textContent = targetIndex === pointerIndex ? '✅ 一致' : '❌ 不一致';
+            document.getElementById('result').style.color = targetIndex === pointerIndex ? 'green' : 'red';
+        }
+
+        drawWheel(0);
+    </script>
+</body>
+</html>

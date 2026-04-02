@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍜 今天吃什么</title>
+    <link rel="stylesheet" href="food-style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍜 今天吃什么？</h1>
+            <button id="randomBtn" class="random-btn">🎲 随机选择</button>
+        </header>
+
+        <div id="wheelArea" class="wheel-area" style="display:none;">
+            <div class="wheel-container">
+                <div class="wheel-pointer">▼</div>
+                <canvas id="wheelCanvas" width="400" height="400"></canvas>
+            </div>
+            <button id="spinBtn" class="spin-btn">eat!</button>
+        </div>
+
+        <div id="resultArea" class="result-area" style="display:none;">
+            <div class="result-card">
+                <h2>今天就吃这个！</h2>
+                <div id="resultContent"></div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <section class="add-section">
+                <h3>➕ 添加美食</h3>
+                <div class="add-form">
+                    <input type="text" id="foodName" placeholder="输入美食名称">
+                    <input type="file" id="foodImage" accept="image/png" hidden>
+                    <button id="addTextBtn">添加文字</button>
+                    <button id="addImageBtn">添加图片</button>
+                </div>
+            </section>
+
+            <section class="food-list">
+                <h3>🍱 我的美食库 (<span id="foodCount">0</span>)</h3>
+                <div id="foodGrid" class="food-grid"></div>
+            </section>
+
+            <section class="search-section">
+                <h3>🔍 搜索附近美食</h3>
+                <button id="searchBtn" class="search-btn">定位并搜索</button>
+                <div class="keyword-search" id="keywordArea" style="display:none;">
+                    <input type="text" id="keywordInput" placeholder="输入关键词，如：自助餐、火锅">
+                    <div class="quick-tags">
+                        <button class="tag-btn" data-keyword="火锅">🍲 火锅</button>
+                        <button class="tag-btn" data-keyword="自助餐">🍱 自助餐</button>
+                        <button class="tag-btn" data-keyword="面食">🍜 面食</button>
+                        <button class="tag-btn" data-keyword="西餐">🍕 西餐</button>
+                        <button class="tag-btn" data-keyword="甜品">🍰 甜品</button>
+                        <button class="tag-btn" data-keyword="烧烤">🥘 烧烤</button>
+                        <button class="tag-btn" data-keyword="自选">🥗 自选</button>
+                    </div>
+                    <button id="keywordSearchBtn" class="keyword-search-btn">关键词搜索</button>
+                </div>
+                <div id="searchResults" class="search-results"></div>
+            </section>
+        </div>
+    </div>
+
+    <script src="food-storage.js"></script>
+    <script src="food-amap.js"></script>
+    <script src="food-app.js"></script>
+</body>
+</html>
